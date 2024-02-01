@@ -5,7 +5,7 @@ The cartesi machine emulator library can be compiled for WASM and used in the fr
 First make sure you have:
 
 - Git
-- [Emscripten](https://emscripten.org/docs/getting_started/downloads.html) SDK installed and ready for use
+- [Emscripten](https://emscripten.org/docs/getting_started/downloads.html) toolchain installed and ready for use
 - Docker (for building uarch related files)
 
 1. Clone:
