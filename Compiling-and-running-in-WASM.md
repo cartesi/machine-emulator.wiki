@@ -63,4 +63,89 @@ You should use `libcartesi.a` to link to your WASM application, and the `cartesi
 
 ## Small example using in a web page
 
-TODO
+
+Create a `test.c` file with the following contents:
+
+```c
+#include <stdio.h>
+#include <cartesi-machine/machine-c-api.h>
+
+int main() {
+    // Initialize a new machine config from defaults
+    const cm_machine_config* def_config = cm_new_default_machine_config();
+    if (!def_config) {
+        printf("failed to get default machine config\n");
+        return -1;
+    }
+    cm_machine_config config = *def_config;
+
+    // Adjust initial machine config
+    config.ram.image_filename = "linux.bin";
+    config.ram.length = 128 * 1024 * 1024;
+    config.dtb.bootargs = "quiet earlycon=sbi console=hvc0 rootfstype=ext2 root=/dev/pmem0 rw init=/usr/sbin/cartesi-init";
+    config.dtb.entrypoint = "echo Hello from Cartesi Machine!";
+    cm_memory_range_config flash_drive[1] = {{
+        .image_filename = "rootfs.ext2",
+        .start = 0x80000000000000,
+        .length = (uint64_t)(-1),
+    }};
+    config.flash_drive.entry = &flash_drive[0];
+    config.flash_drive.count = 1;
+
+    // Set machine runtime config
+    cm_machine_runtime_config runtime_config = {0};
+
+    // Create machine
+    cm_machine *machine = NULL;
+    char *err_msg = NULL;
+    int err = cm_create_machine(&config, &runtime_config, &machine, &err_msg);
+    if (err != 0) {
+        printf("failed to create machine: %s\n", err_msg);
+        cm_delete_cstring(err_msg);
+        cm_delete_machine_config(def_config);
+        return -1;
+    }
+
+    // Run the machine until it halts
+    CM_BREAK_REASON break_reason;
+    err = cm_machine_run(machine, (uint64_t)(-1), &break_reason, &err_msg);
+    if (err != 0) {
+        printf("failed to run machine: %s\n", err_msg);
+        cm_delete_cstring(err_msg);
+        cm_delete_machine(machine);
+        cm_delete_machine_config(def_config);
+        return -1;
+    }
+
+    // Cleanup
+    cm_delete_machine(machine);
+    cm_delete_machine_config(def_config);
+    return 0;
+}
+```
+
+Now compile with:
+
+```
+emcc test.c -o test.html \
+    -O3 \
+    -I./wasm-pkg/usr/include \
+    -L./wasm-pkg/usr/lib -lcartesi \
+    --embed-file src/linux.bin@linux.bin \
+    --embed-file src/rootfs.ext2@rootfs.ext2 \
+    -sSTACK_SIZE=4MB \
+    -sTOTAL_MEMORY=768MB \
+    -sNO_DISABLE_EXCEPTION_CATCHING \
+    -sASSERTIONS
+```
+
+The page `test.html` will be ready for test, you can open in your browser with:
+
+```
+emrun test.html
+```
+
+If everything works, a page will open and after a few seconds the machine will boot and you will see:
+```
+Hello from Cartesi Machine!
+```
