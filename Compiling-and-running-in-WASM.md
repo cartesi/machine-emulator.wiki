@@ -1,8 +1,8 @@
 ## How to compile for WASM
 
-The cartesi machine emulator library can be compiled for WASM and used in the frontend of web applications. Here we will guide step-by-step on how to do this.
+The Cartesi machine emulator library can be compiled for WASM and used in the frontend of web applications. Here we will guide step-by-step on how to do this.
 
-1. Prerequisites
+### 1. Prerequisites
 
 First make sure you have:
 
@@ -17,23 +17,23 @@ apt-get install git wget build-essential emscripten
 
 If you are not downloading `uarch/uarch-pristine-hash.c` and `uarch/uarch-pristine-ram.c` files for your Emulator release, you will need Docker to build them.
 
-2. Clone:
+### 2. Clone:
 ```sh
 git clone --branch fix/cross-compiling --recurse-submodules https://github.com/cartesi/machine-emulator.git
 cd machine-emulator
 ```
 
-3. Download boost and other dependencies:
+### 3. Download boost and other dependencies:
 ```
 make downloads bundle-boost
 ```
 
-4. Compile `libcartesi.a`
+### 4. Compile `libcartesi.a`
 ```sh
 make CC=emcc CXX=em++ AR="emar rcs" release=yes libcartesi.a
 ```
 
-5. Generate a WASM package
+### 5. Generate a WASM package
 ```sh
 make STRIP=emstrip EMU_TO_LIB_A=src/libcartesi.a DESTDIR=wasm-pkg install-headers install-static-libs
 ```
@@ -61,8 +61,7 @@ wasm-pkg/
 
 You should use `libcartesi.a` to link to your WASM application, and the `cartesi-machine/machine-c-api.h` header for using the cartesi machine C API.
 
-## Small example using in a web page
-
+## Testing
 
 Create a `test.c` file with the following contents:
 
@@ -126,7 +125,7 @@ int main() {
 
 Now compile with:
 
-```
+```sh
 emcc test.c -o test.html \
     -O3 \
     -I./wasm-pkg/usr/include \
@@ -139,9 +138,9 @@ emcc test.c -o test.html \
     -sASSERTIONS
 ```
 
-The page `test.html` will be ready for test, you can open in your browser with:
+The files `test.html`, `test.js` and `test.wasm` will compiled, and ready for test, you can open in your browser with:
 
-```
+```sh
 emrun test.html
 ```
 
