@@ -123,19 +123,18 @@ int main() {
 }
 ```
 
-Now compile with:
+Before compiling, make sure you have `src/linux.bin` and `src/rootfs.ext2` files available, these files will be used to boot the machine.
+Now you can compile with:
 
 ```sh
 emcc test.c -o test.html \
     -O3 \
-    -I./wasm-pkg/usr/include \
-    -L./wasm-pkg/usr/lib -lcartesi \
+    -I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi \
     --embed-file src/linux.bin@linux.bin \
     --embed-file src/rootfs.ext2@rootfs.ext2 \
     -sSTACK_SIZE=4MB \
     -sTOTAL_MEMORY=768MB \
-    -sNO_DISABLE_EXCEPTION_CATCHING \
-    -sASSERTIONS
+    -sNO_DISABLE_EXCEPTION_CATCHING
 ```
 
 The files `test.html`, `test.js` and `test.wasm` will compiled, and ready for test, you can open in your browser with:
@@ -148,3 +147,14 @@ If everything works, a page will open and after a few seconds the machine will b
 ```
 Hello from Cartesi Machine!
 ```
+
+### Compile options
+
+When compiling with `emcc` a few options were used, here is the for each one:
+
+- `-O3` optimizes the build. It's recommended to always generate optimized builds for WASM, otherwise the WASM file will be too big and slow, some browsers may even fail to load.
+- `-I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi` exposes the libcartesi headers and library for linking.
+- `--embed-file` options will bundle kernel and rootfs files used by the machine.
+- `-sSTACK_SIZE=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
+- `-sTOTAL_MEMORY=768MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
+- `-sNO_DISABLE_EXCEPTION_CATCHING` helps on giving tracebacks for any error in case of any.
