@@ -167,6 +167,10 @@ Linux localhost.localdomain 6.5.9-ctsi-1 #1 Tue, 05 Dec 2023 15:20:56 +0000 risc
 Hello from Cartesi Machine!
 ```
 
+Here is a screenshot:
+
+![image](https://github.com/cartesi/machine-emulator/assets/322030/f8c573ba-439a-4a7d-88be-87840bb0ac73)
+
 ### Compile options
 
 When compiling with `emcc` a few options were used, here is the for each one:
