@@ -83,13 +83,12 @@ int main() {
     config.ram.length = 128 * 1024 * 1024;
     config.dtb.bootargs = "quiet earlycon=sbi console=hvc0 rootfstype=ext2 root=/dev/pmem0 rw init=/usr/sbin/cartesi-init";
     config.dtb.entrypoint = "uname -a; echo Hello from Cartesi Machine!";
-    cm_memory_range_config flash_drive[1] = {{
-        .image_filename = "rootfs.ext2",
-        .start = 0x80000000000000,
-        .length = (uint64_t)(-1),
-    }};
-    config.flash_drive.entry = &flash_drive[0];
-    config.flash_drive.count = 1;
+    config.flash_drive = (cm_memory_range_config_array) {
+        .entry = (cm_memory_range_config []){
+            [0] = {.image_filename = "rootfs.ext2", .start = 0x80000000000000, .length = UINT64_MAX},
+        },
+        .count = 1,
+    };
 
     // Set machine runtime config
     cm_machine_runtime_config runtime_config = {0};
