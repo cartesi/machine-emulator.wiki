@@ -177,3 +177,13 @@ When compiling with `emcc` a few options were used, here is the for each one:
 - `-sSTACK_SIZE=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
 - `-sTOTAL_MEMORY=512MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
 - `-sNO_DISABLE_EXCEPTION_CATCHING` helps on giving tracebacks for any error in case of any.
+
+### Machine interoperability with HTML5
+
+All this is only useful if you can interact with environment inside the machine in the HTML5 page, but how can you do with?
+
+You can pass messages between the C code and anything running inside the emulator with the **yield** and **rollup** devices. By yielding from inside the machine `cm_machine_run` will break, and you can read/write to rollup buffers to exchange messages, check the official [Cartesi Machine documentation](https://docs.cartesi.io/machine/target/architecture/#rollup) on how to do this.
+
+Once your messages are in the C code, you can propagate to javascript and HTML5 web page, please check [Emscripten documentation](https://emscripten.org/docs/api_reference/emscripten.h.html) on how to call between C and JavaScript code.
+
+
