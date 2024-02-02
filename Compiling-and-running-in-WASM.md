@@ -123,7 +123,7 @@ int main() {
 }
 ```
 
-Before compiling, make sure you have `src/linux.bin` and `src/rootfs.ext2` files available, these files will be used to boot the machine.
+Before compiling, make sure you have `linux.bin` and `rootfs.ext2` files available, these files will be used to boot the machine.
 You can download them with:
 
 ```
