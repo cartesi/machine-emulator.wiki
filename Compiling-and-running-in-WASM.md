@@ -124,27 +124,35 @@ int main() {
 ```
 
 Before compiling, make sure you have `src/linux.bin` and `src/rootfs.ext2` files available, these files will be used to boot the machine.
+You can download them with:
+
+```
+
+```
+
 Now you can compile with:
 
 ```sh
 emcc test.c -o test.html \
     -O3 \
     -I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi \
-    --embed-file src/linux.bin@linux.bin \
-    --embed-file src/rootfs.ext2@rootfs.ext2 \
+    --embed-file linux-6.5.9-ctsi-1-v0.19.1.bin@linux.bin \
+    --embed-file rootfs-tools-v0.14.1.ext2@rootfs.ext2 \
     -sSTACK_SIZE=4MB \
-    -sTOTAL_MEMORY=768MB \
+    -sTOTAL_MEMORY=512MB \
     -sNO_DISABLE_EXCEPTION_CATCHING
 ```
 
-The files `test.html`, `test.js` and `test.wasm` will compiled, and ready for test, you can open in your browser with:
+The files `test.html`, `test.js` and `test.wasm` will be compiled, and be ready for testing, you test in your browser with:
 
 ```sh
 emrun test.html
 ```
 
-If everything works, a page will open and after a few seconds the machine will boot and you will see:
+If everything works, a page will open and after a few seconds the machine will boot and you will see something like:
 ```
+Linux localhost.localdomain 6.5.9-ctsi-1 #1 Tue, 05 Dec 2023 15:20:56 +0000 riscv64 riscv64 riscv64 GNU/Linux
+
 Hello from Cartesi Machine!
 ```
 
@@ -156,5 +164,5 @@ When compiling with `emcc` a few options were used, here is the for each one:
 - `-I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi` exposes the libcartesi headers and library for linking.
 - `--embed-file` options will bundle kernel and rootfs files used by the machine.
 - `-sSTACK_SIZE=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
-- `-sTOTAL_MEMORY=768MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
+- `-sTOTAL_MEMORY=512MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
 - `-sNO_DISABLE_EXCEPTION_CATCHING` helps on giving tracebacks for any error in case of any.
