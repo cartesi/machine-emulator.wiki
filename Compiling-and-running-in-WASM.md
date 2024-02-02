@@ -82,7 +82,7 @@ int main() {
     config.ram.image_filename = "linux.bin";
     config.ram.length = 128 * 1024 * 1024;
     config.dtb.bootargs = "quiet earlycon=sbi console=hvc0 rootfstype=ext2 root=/dev/pmem0 rw init=/usr/sbin/cartesi-init";
-    config.dtb.entrypoint = "echo Hello from Cartesi Machine!";
+    config.dtb.entrypoint = "uname -a; echo Hello from Cartesi Machine!";
     cm_memory_range_config flash_drive[1] = {{
         .image_filename = "rootfs.ext2",
         .start = 0x80000000000000,
