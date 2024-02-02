@@ -173,7 +173,7 @@ Here is a screenshot:
 
 ### Compile options
 
-When compiling with `emcc` a few options were used, here is the for each one:
+When compiling with `emcc` a few options were used, here is the reason for each one:
 
 - `-O3` optimizes the build. It's recommended to always generate optimized builds for WASM, otherwise the WASM file will be too big and slow, some browsers may even fail to load.
 - `-I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi` exposes the libcartesi headers and library for linking.
