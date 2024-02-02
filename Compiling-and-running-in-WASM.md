@@ -127,7 +127,8 @@ Before compiling, make sure you have `src/linux.bin` and `src/rootfs.ext2` files
 You can download them with:
 
 ```
-
+wget -O rootfs.ext2 https://github.com/cartesi/machine-emulator-tools/releases/download/v0.14.1/rootfs-tools-v0.14.1.ext2
+wget -O linux.bin https://github.com/cartesi/image-kernel/releases/download/v0.19.1/linux-6.5.9-ctsi-1-v0.19.1.bin
 ```
 
 Now you can compile with:
@@ -136,8 +137,8 @@ Now you can compile with:
 emcc test.c -o test.html \
     -O3 \
     -I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi \
-    --embed-file linux-6.5.9-ctsi-1-v0.19.1.bin@linux.bin \
-    --embed-file rootfs-tools-v0.14.1.ext2@rootfs.ext2 \
+    --embed-file linux.bin@linux.bin \
+    --embed-file rootf.ext2@rootfs.ext2 \
     -sSTACK_SIZE=4MB \
     -sTOTAL_MEMORY=512MB \
     -sNO_DISABLE_EXCEPTION_CATCHING
