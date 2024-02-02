@@ -144,13 +144,23 @@ emcc test.c -o test.html \
     -sNO_DISABLE_EXCEPTION_CATCHING
 ```
 
-The files `test.html`, `test.js` and `test.wasm` will be compiled, and be ready for testing, you test in your browser with:
+The files `test.html`, `test.js` and `test.wasm` will be compiled, and be ready for testing in a web application:
+
+```
+ls -la test.*
+-rwxr-xr-x 1 user user 100M Feb  2 12:56 test.wasm
+-rw-r--r-- 1 user user  84K Feb  2 12:56 test.js
+-rw-r--r-- 1 user user  20K Feb  2 12:56 test.html
+-rw-r--r-- 1 user user 1.8K Feb  2 12:56 test.c
+```
+
+You can quickly test in your browser with `emrun` tool, which is a very simple HTTP server:
 
 ```sh
 emrun test.html
 ```
 
-If everything works, a page will open and after a few seconds the machine will boot and you will see something like:
+If everything works, a page will open in your web browser, and after a few seconds the machine will boot with a message like:
 ```
 Linux localhost.localdomain 6.5.9-ctsi-1 #1 Tue, 05 Dec 2023 15:20:56 +0000 riscv64 riscv64 riscv64 GNU/Linux
 
