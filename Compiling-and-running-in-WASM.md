@@ -1,31 +1,40 @@
 ## How to compile for WASM
 
-The cartesi machine emulator library can be compiled for WASM and used in the frontend of web applications.
+The cartesi machine emulator library can be compiled for WASM and used in the frontend of web applications. Here we will guide step-by-step on how to do this.
+
+1. Prerequisites
 
 First make sure you have:
 
-- Git
+- Git, wget, and other build utilities.
 - [Emscripten](https://emscripten.org/docs/getting_started/downloads.html) toolchain installed and ready for use
-- Docker (for building uarch related files)
 
-1. Clone:
+You can install them on Ubuntu with:
+
+```sh
+apt-get install git wget build-essential emscripten
 ```
-git clone --branch fix/cross-compiling --recurse-submodules -j3 https://github.com/cartesi/machine-emulator.git
+
+If you are not downloading `uarch/uarch-pristine-hash.c` and `uarch/uarch-pristine-ram.c` files for your Emulator release, you will need Docker to build them.
+
+2. Clone:
+```sh
+git clone --branch fix/cross-compiling --recurse-submodules https://github.com/cartesi/machine-emulator.git
 cd machine-emulator
 ```
 
-2. Download boost and other dependencies:
+3. Download boost and other dependencies:
 ```
 make downloads bundle-boost
 ```
 
-3. Compile `libcartesi.a`
-```
+4. Compile `libcartesi.a`
+```sh
 make CC=emcc CXX=em++ AR="emar rcs" release=yes libcartesi.a
 ```
 
-4. Generate a cartesi machine package:
-```
+5. Generate a WASM package
+```sh
 make STRIP=emstrip EMU_TO_LIB_A=src/libcartesi.a DESTDIR=wasm-pkg install-headers install-static-libs
 ```
 
