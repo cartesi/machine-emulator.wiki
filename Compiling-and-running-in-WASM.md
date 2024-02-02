@@ -138,7 +138,7 @@ emcc test.c -o test.html \
     -O3 \
     -I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi \
     --embed-file linux.bin@linux.bin \
-    --embed-file rootf.ext2@rootfs.ext2 \
+    --embed-file rootfs.ext2@rootfs.ext2 \
     -sSTACK_SIZE=4MB \
     -sTOTAL_MEMORY=512MB \
     -sNO_DISABLE_EXCEPTION_CATCHING
