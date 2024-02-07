@@ -19,7 +19,7 @@ If you are not downloading `uarch/uarch-pristine-hash.c` and `uarch/uarch-pristi
 
 ### 2. Clone:
 ```sh
-git clone --branch fix/cross-compiling --recurse-submodules https://github.com/cartesi/machine-emulator.git
+git clone --recurse-submodules https://github.com/cartesi/machine-emulator.git
 cd machine-emulator
 ```
 
