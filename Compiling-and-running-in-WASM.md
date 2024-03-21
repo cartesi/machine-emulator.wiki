@@ -30,7 +30,7 @@ make downloads bundle-boost
 
 ### 4. Compile `libcartesi.a`
 ```sh
-make CC=emcc CXX=em++ AR="emar rcs" release=yes libcartesi.a
+make CC=emcc CXX=em++ AR="emar rcs" slirp=no release=yes libcartesi.a
 ```
 
 ### 5. Generate a WASM package
