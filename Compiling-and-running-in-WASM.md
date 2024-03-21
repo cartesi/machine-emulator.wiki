@@ -46,7 +46,6 @@ wasm-pkg/
 └── usr
     ├── include
     │   └── cartesi-machine
-    │       ├── grpc-machine-c-api.h
     │       ├── htif-defines.h
     │       ├── jsonrpc-machine-c-api.h
     │       ├── machine-c-api.h
@@ -81,7 +80,7 @@ int main() {
     // Adjust initial machine config
     config.ram.image_filename = "linux.bin";
     config.ram.length = 128 * 1024 * 1024;
-    config.dtb.bootargs = "quiet earlycon=sbi console=hvc0 rootfstype=ext2 root=/dev/pmem0 rw init=/usr/sbin/cartesi-init";
+    config.dtb.bootargs = "no4lvl quiet earlycon=sbi console=hvc0 rootfstype=ext2 root=/dev/pmem0 rw init=/usr/sbin/cartesi-init";
     config.dtb.entrypoint = "uname -a; echo Hello from Cartesi Machine!";
     config.flash_drive = (cm_memory_range_config_array) {
         .entry = (cm_memory_range_config []){
@@ -93,7 +92,7 @@ int main() {
     // Set machine runtime config
     cm_machine_runtime_config runtime_config = {0};
 
-    // Create machine
+    // Create the machine
     cm_machine *machine = NULL;
     char *err_msg = NULL;
     int err = cm_create_machine(&config, &runtime_config, &machine, &err_msg);
@@ -106,7 +105,7 @@ int main() {
 
     // Run the machine until it halts
     CM_BREAK_REASON break_reason;
-    err = cm_machine_run(machine, (uint64_t)(-1), &break_reason, &err_msg);
+    err = cm_machine_run(machine, UINT64_MAX, &break_reason, &err_msg);
     if (err != 0) {
         printf("failed to run machine: %s\n", err_msg);
         cm_delete_cstring(err_msg);
