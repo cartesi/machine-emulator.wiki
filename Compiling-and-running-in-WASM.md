@@ -77,18 +77,17 @@ int main() {
     }
     cm_machine_config config = *def_config;
 
-    // Set flash drive configs
-    cm_memory_range_config flash_drives[1] = {0};
-    flash_drives[0].image_filename = "rootfs.ext2";
-    flash_drives[0].start = 0x80000000000000;
-    flash_drives[0].length = UINT64_MAX;
-    flash_drives[0].shared = false;
-
-    // Set initial machine config
+    // Adjust initial machine config
     config.ram.image_filename = "linux.bin";
     config.ram.length = 128 * 1024 * 1024;
     config.dtb.bootargs = "no4lvl quiet earlycon=sbi console=hvc0 rootfstype=ext2 root=/dev/pmem0 rw init=/usr/sbin/cartesi-init";
     config.dtb.entrypoint = "uname -a; echo Hello from Cartesi Machine!";
+
+    // Adjust flash drive configs
+    cm_memory_range_config flash_drives[1] = {0};
+    flash_drives[0].image_filename = "rootfs.ext2";
+    flash_drives[0].start = 0x80000000000000;
+    flash_drives[0].length = UINT64_MAX;
     config.flash_drive.entry = flash_drives;
     config.flash_drive.count = 1;
 
