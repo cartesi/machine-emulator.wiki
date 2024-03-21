@@ -78,7 +78,7 @@ int main() {
     cm_machine_config config = *def_config;
 
     // Set flash drive configs
-    cm_memory_range_config flash_drives[1];
+    cm_memory_range_config flash_drives[1] = {0};
     flash_drives[0].image_filename = "rootfs.ext2";
     flash_drives[0].start = 0x80000000000000;
     flash_drives[0].length = UINT64_MAX;
