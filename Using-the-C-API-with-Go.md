@@ -8,9 +8,10 @@ Before trying this example first make sure:
 
 ## Hello example
 
+We will be using [CGO](https://pkg.go.dev/cmd/cgo) to call functions from C libraries.
 The following example boots a machine and prints a hello message:
 
-```c
+```go
 package main
 import "fmt"
 import "log"
@@ -89,7 +90,7 @@ Cycles: 48985837
 
 To perform input/output operations from inside a machine to the outside you can use the CMIO (Cartesi Machine IO) with its GIO (generic IO) interface, the following example demonstrates this:
 
-```c
+```go
 package main
 import "fmt"
 import "log"
