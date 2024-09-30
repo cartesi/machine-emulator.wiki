@@ -1,5 +1,3 @@
-# Using the C API with Go
-
 ## Requirements
 
 Before trying this example first make sure:
