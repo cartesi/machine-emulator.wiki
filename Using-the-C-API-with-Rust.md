@@ -15,7 +15,7 @@ you can install it with:
 cargo install bindgen-cli
 ```
 
-The we generate the bindings with the following the following command:
+Then we generate the bindings with the following the following command:
 
 ```sh
 bindgen /usr/include/cartesi-machine/machine-c-api.h \
