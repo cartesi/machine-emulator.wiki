@@ -4,7 +4,7 @@ Before trying this example first make sure:
 - You have Cartesi Machine installed globally in your system.
 - You have `linux.bin` and `rootfs.ext2` images available locally (you could copy them from your installation).
 - You have a Go compiler.
-- You are using Cartesi Machine 0.20+ (contains the new C API, it's not released yet).
+- You are using Cartesi Machine 0.19+ (contains the new C API, it's not released yet).
 
 ## Hello example
 
