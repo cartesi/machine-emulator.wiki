@@ -1,5 +1,3 @@
-# Using the C API
-
 ## Requirements
 
 Before trying this example first make sure:
@@ -224,4 +222,5 @@ Cycles: 61800308
 
 ## More information
 
-For more information on how to use C API please read its header, every function there is documented.
+For more information on how to use API please read the C API header, every function there is documented.
+
