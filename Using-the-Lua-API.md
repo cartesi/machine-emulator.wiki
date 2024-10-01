@@ -29,8 +29,6 @@ local config = {
 -- Create a new machine
 local machine <close> = cartesi.machine(config)
 -- Run the machine
-machine:run()
--- Resume the machine
 local break_reason = machine:run()
 -- Print reason for run interruption
 print(({
