@@ -23,8 +23,8 @@ The following is a list of all custom GDB commands contained in `tools/gdb/gdbin
 - `cycles` retrieve machine cycles
 - `stepc [n]` step 1 or `n` mcycles
 - `stepu <n>` step until mcycle
-- `csr <name>` get CSR value, .e.g. `csr mcycle`
-- `csr <name>=1` set CSR value, .e.g. `csr mcycle=0`
+- `reg <name>` get CSR value, .e.g. `reg mcycle`
+- `reg <name>=1` set CSR value, .e.g. `reg mcycle=0`
 - `hash` print machine hash in the current state
 - `store <dir>` store machine state into `dir`
 - `lua "<code>"` execute an arbitrary machine Lua code, e.g. `lua "print(machine:read_mcycle())"`
