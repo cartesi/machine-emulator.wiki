@@ -67,7 +67,7 @@ fn main() {
 
     // Create a new machine
     let mut machine: *mut cartesi::cm_machine = ptr::null_mut();
-    if unsafe { cartesi::cm_create(config.as_ptr(), ptr::null(), &mut machine) } != cartesi::CM_ERROR_OK {
+    if unsafe { cartesi::cm_create_new(config.as_ptr(), ptr::null(), &mut machine) } != cartesi::CM_ERROR_OK {
         panic!("failed to create machine: {}", get_last_error_message());
     }
 
@@ -146,7 +146,7 @@ fn main() {
 
     // Create a new machine
     let mut machine: *mut cartesi::cm_machine = ptr::null_mut();
-    if unsafe { cartesi::cm_create(config.as_ptr(), ptr::null(), &mut machine) } != cartesi::CM_ERROR_OK {
+    if unsafe { cartesi::cm_create_new(config.as_ptr(), ptr::null(), &mut machine) } != cartesi::CM_ERROR_OK {
         panic!("failed to create machine: {}", get_last_error_message());
     }
 
