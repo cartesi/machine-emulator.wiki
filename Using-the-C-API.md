@@ -32,7 +32,7 @@ int main() {
 
   // Create a new machine
   cm_machine *machine = NULL;
-  if (cm_create(config, NULL, &machine) != CM_ERROR_OK) {
+  if (cm_create_new(config, NULL, &machine) != CM_ERROR_OK) {
     printf("failed to create machine: %s\n", cm_get_last_error_message());
     return 1;
   }
@@ -122,7 +122,7 @@ int main() {
 
   // Create a new machine
   cm_machine *machine = NULL;
-  if (cm_create(config, NULL, &machine) != CM_ERROR_OK) {
+  if (cm_create_new(config, NULL, &machine) != CM_ERROR_OK) {
     printf("failed to create machine: %s\n", cm_get_last_error_message());
     return 1;
   }
@@ -223,4 +223,3 @@ Cycles: 61800308
 ## More information
 
 For more information on how to use API please read the C API header, every function there is documented.
-
