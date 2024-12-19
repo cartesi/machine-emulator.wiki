@@ -1,6 +1,6 @@
 # Cartesi Machine Benchmarks
 
-This document presents performance benchmarks for the Cartesi Machine Emulator (CM) versions 0.18 and 0.19, compared with QEMU version 8.0.
+This document presents performance benchmarks for the Cartesi Machine Emulator (CM) versions 0.18 and 0.19, compared with native execution and QEMU.
 
 ## Design philosophy
 
