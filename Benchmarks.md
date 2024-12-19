@@ -86,8 +86,8 @@ Each entry includes the slowdown factor and the specific `stress-ng` command use
 | Floating-point trigonometric | 97.03 ± 8.68 | 122.02 ± 10.9 | **43.83** ± 4.31 | `--trig 1 --trig-ops 80` |
 | Floating-point vector math | 61.55 ± 5.05 | 107.38 ± 8.81 | **26.70** ± 2.24 | `--vecfp 1 --vecfp-ops 200` |
 
-*Note: Each result is presented in the format mean ± standard deviation, representing the slowdown factor compared to native execution.*
-*Note: **Bold** entries in the results indicate the best performance among the compared emulators.*
+- *Note: Each result is presented in the format **mean ± standard deviation**, representing the slowdown factor **relative to native execution**.*
+- *Note: **Bold** entries in the results indicate the best performance among the compared emulators.*
 
 ## Performance Analysis
 
