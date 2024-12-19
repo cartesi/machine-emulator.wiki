@@ -22,11 +22,10 @@ To achieve these objectives, the emulator adopts specific architectural decision
 
 - **Tool Used**: All benchmarks were conducted using the `stress-ng` tool, a stress workload generator designed to exercise various system components.
 - **Normalization**: Results are normalized against native host execution; lower values indicate better performance relative to native execution.
-- **Data Presentation**: Each result is presented in the format `mean ± standard deviation`, representing the slowdown factor compared to native execution.
 - **Comparative Analysis**: Benchmarks compare CM versions 0.18, 0.19, and QEMU 8.0, providing insights into performance evolution and relative standing.
 - **CPU Configuration**: Single-core limitation enforced on both host and guest environments to ensure consistency.
 - **Kernel and Root Filesystem**: Identical guest kernel and root filesystem images used across all emulator tests for fair comparison.
-- **Benchmark Execution**: Each test includes the overhead of booting and shutting down the guest Linux OS to simulate real-world usage scenarios.
+- **Benchmark Execution**: Each test includes the overhead of booting and shutting down the guest Linux OS.
 - **Repetition and Averaging**: Benchmarks were repeated multiple times, and results were averaged to account for variability and ensure statistical significance.
 
 ## Benchmark Results
@@ -87,6 +86,7 @@ Each entry includes the slowdown factor and the specific `stress-ng` command use
 | Floating-point trigonometric | 97.03 ± 8.68 | 122.02 ± 10.9 | **43.83** ± 4.31 | `--trig 1 --trig-ops 80` |
 | Floating-point vector math | 61.55 ± 5.05 | 107.38 ± 8.81 | **26.70** ± 2.24 | `--vecfp 1 --vecfp-ops 200` |
 
+*Note: Each result is presented in the format mean ± standard deviation, representing the slowdown factor compared to native execution.*
 *Note: **Bold** entries in the results indicate the best performance among the compared emulators.*
 
 ## Performance Analysis
