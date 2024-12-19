@@ -13,6 +13,7 @@ The Cartesi Machine Emulator is architected with the following fundamental goals
  2. **Determinism**, for bit-perfect computations reproducibility across different platforms.
  3. **Portability**, for compatibility with various architectures (e.g., zkVMs, RISC-V RV32I).
  4. **Security**, for providing strong guarantees of safe, sandboxed and correct execution of applications.
+ 5. **Verifiability**, for enabling verification of state transitions during on-chain fraud proofs.
 
 To achieve these objectives, the emulator adopts specific architectural decisions:
 - **No Just-In-Time (JIT) compilation**, avoiding complexities and security issues associated with JIT, promoting simplicity and portability.
@@ -153,13 +154,6 @@ Despite generally slower performance due to its design choices prioritizing dete
 - Benchmark tool: `stress-ng` 0.17.06
 - Test date: 19/December/2024
 
-## Conclusion
-
-The Cartesi Machine Emulator, adhering to its core principles of low complexity, determinism, portability, and security, demonstrates solid performance across a range of computational tasks.
-While it does not outperform emulators like QEMU that leverage JIT compilation and multi-threading, CM provides a dependable and consistent environment suitable for applications where determinism and reproducibility are paramount.
-Version 0.19 exhibits notable performance enhancements over version 0.18, reflecting ongoing optimization efforts.
-Developer targeting the Cartesi Machine can expect reliable execution, with the understanding that certain computationally intensive tasks, particularly those involving floating-point and vector operations, may experience performance trade-offs inherent to the emulator's design philosophy.
-
 ## Recommendations
 
 - **Application profiling**: Developers should profile their applications to identify performance-critical sections that may be impacted by the emulator's limitations.
@@ -169,3 +163,10 @@ Developer targeting the Cartesi Machine can expect reliable execution, with the 
 - **Parallelism considerations**: Given the single-core execution model, applications designed for parallel execution may need adjustments to align with the emulator's capabilities.
 
 By aligning application design with the strengths of the Cartesi Machine Emulator, developer can effectively leverage its secure and deterministic environment for a wide range of computational tasks.
+
+## Conclusion
+
+The Cartesi Machine Emulator, adhering to its core principles of low complexity, determinism, portability, and security, demonstrates solid performance across a range of computational tasks.
+While it does not outperform emulators like QEMU that leverage JIT compilation and multi-threading, CM provides a dependable and consistent environment suitable for applications where determinism and reproducibility are paramount.
+Version 0.19 exhibits notable performance enhancements over version 0.18, reflecting ongoing optimization efforts.
+Developer targeting the Cartesi Machine can expect reliable execution, with the understanding that certain computationally intensive tasks, particularly those involving floating-point and vector operations, may experience performance trade-offs inherent to the emulator's design philosophy.
