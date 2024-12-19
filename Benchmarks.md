@@ -93,8 +93,6 @@ Each entry includes the slowdown factor and the specific `stress-ng` command use
 
 By analyzing the benchmarks, we can extract the following insights for the Cartesi Machine:
 
-### Performance Considerations
-
 1. **Floating-point Operations**
    - **Observations**:
      - Significantly higher latency in floating-point computations.
@@ -113,12 +111,11 @@ By analyzing the benchmarks, we can extract the following insights for the Carte
    - **Observations**:
      - Higher overhead in threading benchmarks, indicating less efficient context switching and thread management.
      - Single-core interpretation design impacts the ability to leverage multi-threaded workloads.
-
    - **Implications**:
      - Multi-threaded applications may not perform as efficiently.
      - Necessary trade-off due to the prioritized deterministic execution model.
 
-### Comparative Insights
+## Comparative Insights
 
 - **CM 0.19 vs. CM 0.18**:
   - CM 0.19 shows significant performance improvements over CM 0.18 across most benchmarks.
