@@ -73,6 +73,7 @@ To achieve these objectives, the emulator adopts specific architectural decision
 
 - *Results are presented as **mean ± standard deviation**, representing the slowdown factor **relative to native execution**, meaning that **lower is better**.*
 - *Bold entries indicate the best performance among the compared emulators.*
+- *More information about each benchmark can be found at [stress-ng manpage](https://manpages.ubuntu.com/manpages/noble/en/man1/stress-ng.1).*
 
 ## Benchmark methodology
 
