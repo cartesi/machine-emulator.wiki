@@ -24,8 +24,8 @@
 | CPU cache line | 47.42 ± 2.10 | 79.50 ± 3.53 | **12.22** ± 0.55 | `--cacheline 1 --cacheline-ops 125` |
 | CPU read cycle | 96.83 ± 10.5 | 162.35 ± 17.7 | **14.91** ± 1.64 | `--clock 1 --clock-ops 2000` |
 | CPU pipeline execution | **18.74** ± 0.32 | 22.23 ± 0.38 | 83.88 ± 2.18 | `--goto 1 --goto-ops 500000` |
-| CPU instruction cache trashing | 26.87 ± 0.86 | **22.22** ± 0.70 | 37.19 ± 1.22 | `--icache 1 --icache-ops 200` |
-| CPU branching instruction cache | **1.16** ± 0.01 | 1.22 ± 0.03 | 8.23 ± 0.09 | `--far-branch 1 --far-branch-ops 200` |
+| CPU icache trashing | 26.87 ± 0.86 | **22.22** ± 0.70 | 37.19 ± 1.22 | `--icache 1 --icache-ops 200` |
+| CPU icache branching | **1.16** ± 0.01 | 1.22 ± 0.03 | 8.23 ± 0.09 | `--far-branch 1 --far-branch-ops 200` |
 | CPU registers read/write | 5.34 ± 0.05 | 12.57 ± 0.59 | **1.09** ± 0.01 | `--regs 1 --regs-ops 15000` |
 | CPU function call | 24.83 ± 0.50 | 44.69 ± 0.76 | **17.29** ± 0.31 | `--funccall 1 --funccall-ops 400` |
 | CPU bitwise arithmetic | 38.40 ± 1.37 | 78.63 ± 2.83 | **15.22** ± 0.55 | `--cpu 1 --cpu-method bitops --cpu-ops 400` |
