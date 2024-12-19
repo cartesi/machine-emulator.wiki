@@ -1,11 +1,11 @@
-# Cartesi Machine Emulator Benchmarks
+# Cartesi Machine Benchmarks
 
 ## Overview
 
 This document presents a comprehensive analysis of the performance benchmarks for the Cartesi Machine Emulator (CM), versions 0.18 and 0.19, in comparison with QEMU version 8.0.
 The benchmarks are designed to evaluate various computational aspects of the emulator, highlighting its strengths, areas for improvement, and adherence to its core design principles.
 
-## Design Philosophy
+## Design philosophy
 
 Before reading the benchmark results, it is essential to understand the design philosophy of the Cartesi Machine Emulator.
 The Cartesi Machine Emulator is architected with the following fundamental goals:
@@ -18,7 +18,7 @@ To achieve these objectives, the emulator adopts specific architectural decision
 - **No Just-In-Time (JIT) compilation**, avoiding complexities and security issues associated with JIT, promoting simplicity and portability.
 - **No multi-core interpretation**, ensuring determinism and security by avoiding multi-threaded execution paths.
 
-## Benchmark Methodology
+## Benchmark methodology
 
 - **Tool Used**: All benchmarks were conducted using the `stress-ng` tool, a stress workload generator designed to exercise various system components.
 - **Normalization**: Results are normalized against native host execution; lower values indicate better performance relative to native execution.
@@ -28,7 +28,7 @@ To achieve these objectives, the emulator adopts specific architectural decision
 - **Benchmark Execution**: Each test includes the overhead of booting and shutting down the guest Linux OS.
 - **Repetition and Averaging**: Benchmarks were repeated multiple times, and results were averaged to account for variability and ensure statistical significance.
 
-## Benchmark Results
+## Benchmark results
 
 The table below summarizes the performance of CM versions 0.18, 0.19, and QEMU 8.0 across various computational tasks.
 Each entry includes the slowdown factor and the specific `stress-ng` command used.
@@ -89,33 +89,43 @@ Each entry includes the slowdown factor and the specific `stress-ng` command use
 - *Note: Each result is presented in the format **mean ± standard deviation**, representing the slowdown factor **relative to native execution**.*
 - *Note: **Bold** entries in the results indicate the best performance among the compared emulators.*
 
-## Performance Analysis
+## Performance analysis
 
 By analyzing the benchmarks, we can extract the following insights for the Cartesi Machine:
 
-1. **Floating-point Operations**
-   - **Observations**:
-     - Significantly higher latency in floating-point computations.
-     - Particularly high latency in square roots, due to the iterative nature of its instruction implementation.
-     - The lack of hardware acceleration impacts performance in these tasks.
-   - **Implications**:
-     - Applications heavily reliant on floating-point calculations may experience reduced performance.
-     - Necessary trade-off due to software-based emulation ensuring determinism and portability.
-2. **Vector and SIMD Operations**
-   - **Observations**:
-     - Notable performance degradation in benchmarks involving vector arithmetic and SIMD operations.
-   - **Implications**:
-     - Workloads that utilize vectorized computations may not achieve optimal performance.
-     - Consistent with the emulator's design priorities favoring portability and simplicity over platform-specific optimizations.
-3. **Threading and Parallelism**
-   - **Observations**:
-     - Higher overhead in threading benchmarks, indicating less efficient context switching and thread management.
-     - Single-core interpretation design impacts the ability to leverage multi-threaded workloads.
-   - **Implications**:
-     - Multi-threaded applications may not perform as efficiently.
-     - Necessary trade-off due to the prioritized deterministic execution model.
+### 1. **Areas where CM outperforms QEMU**
+Despite generally slower performance due to its design choices prioritizing determinism and security, CM 0.19 notably outperforms QEMU 8.0 in certain benchmarks:
+- **CPU branch prediction**:
+  - The simpler execution model of CM may result in more predictable branch behavior, leading to better performance in branch prediction tasks.
+- **CPU pipeline execution**:
+  - CM's straightforward interpretation without the overhead of dynamic optimizations could allow more efficient pipeline execution in this context.
+- **CPU icache branching**:
+  - The emulator's deterministic instruction flow might lead to better instruction cache utilization in branching scenarios.
+- **Memory and cache thrashing**:
+  - CM's emulation layer may handle cache thrashing more efficiently due to its consistent memory access patterns.
+### 2. **Floating-point operations**
+- **Observations**:
+  - Significantly higher latency in floating-point computations.
+  - Particularly high latency in square roots, due to the iterative nature of its instruction implementation.
+  - The lack of hardware acceleration impacts performance in these tasks.
+- **Implications**:
+  - Applications heavily reliant on floating-point calculations may experience reduced performance.
+  - Necessary trade-off due to software-based emulation ensuring determinism and portability.
+### 3. **Vector and SIMD operations**
+- **Observations**:
+  - Notable performance degradation in benchmarks involving vector arithmetic and SIMD operations.
+- **Implications**:
+  - Workloads that utilize vectorized computations may not achieve optimal performance.
+  - Consistent with the emulator's design priorities favoring portability and simplicity over platform-specific optimizations.
+### 4. **Threading and parallelism**
+- **Observations**:
+  - Higher overhead in threading benchmarks, indicating less efficient context switching and thread management.
+  - Single-core interpretation design impacts the ability to leverage multi-threaded workloads.
+- **Implications**:
+  - Multi-threaded applications may not perform as efficiently.
+  - Necessary trade-off due to the prioritized deterministic execution model.
 
-## Comparative Insights
+## Comparative insights
 
 - **CM 0.19 vs. CM 0.18**:
   - CM 0.19 shows significant performance improvements over CM 0.18 across most benchmarks.
@@ -124,16 +134,16 @@ By analyzing the benchmarks, we can extract the following insights for the Carte
   - QEMU generally outperforms CM due to its use of JIT compilation and allowance for non-deterministic optimizations.
   - CM maintains respectable performance, often within a 2x slowdown factor relative to QEMU, despite its stricter design constraints.
 
-## Test Environment
+## Test environment
 
-### Hardware Configuration
+### Hardware configuration
 
 - Host CPU: Intel Core i9-14900K (x86_64)
 - Host RAM: 64GB
 - Guest CPU: rv64imafdc_zicntr_zicsr_zifencei_zihpm
 - Guest RAM: 128MB (guest machine)
 
-### Software Stack
+### Software stack
 
 - Host OS: Linux 6.6.65-1-lts
 - Guest OS: Linux 6.5.13-ctsi-1
@@ -152,10 +162,10 @@ Developer targeting the Cartesi Machine can expect reliable execution, with the 
 
 ## Recommendations
 
-- **Application Profiling**: Developers should profile their applications to identify performance-critical sections that may be impacted by the emulator's limitations.
-- **Optimization Strategies**:
+- **Application profiling**: Developers should profile their applications to identify performance-critical sections that may be impacted by the emulator's limitations.
+- **Optimization strategies**:
   - Minimize heavy floating-point computations where possible.
   - Explore algorithmic optimizations that reduce reliance on vector operations.
-- **Parallelism Considerations**: Given the single-core execution model, applications designed for parallel execution may need adjustments to align with the emulator's capabilities.
+- **Parallelism considerations**: Given the single-core execution model, applications designed for parallel execution may need adjustments to align with the emulator's capabilities.
 
 By aligning application design with the strengths of the Cartesi Machine Emulator, developer can effectively leverage its secure and deterministic environment for a wide range of computational tasks.
