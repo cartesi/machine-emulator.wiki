@@ -13,6 +13,7 @@ Before reading the benchmark results, it is essential to understand the design p
 
 To achieve these objectives, the emulator adopts specific architectural decisions:
 - **No Just-In-Time (JIT) compilation**, avoiding complexities and security issues.
+- **No floating-point hardware acceleration**, as it can lead to non-deterministic results across different hardware.
 - **No multi-core interpretation**, ensuring determinism and security.
 
 ## Benchmark results
