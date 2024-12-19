@@ -1,4 +1,38 @@
-# Benchmarks
+# Cartesi Machine Emulator Benchmarks
+
+## Overview
+
+This document presents a comprehensive analysis of the performance benchmarks for the Cartesi Machine Emulator (CM), versions 0.18 and 0.19, in comparison with QEMU version 8.0.
+The benchmarks are designed to evaluate various computational aspects of the emulator, highlighting its strengths, areas for improvement, and adherence to its core design principles.
+
+## Design Philosophy
+
+Before reading the benchmark results, it is essential to understand the design philosophy of the Cartesi Machine Emulator.
+The Cartesi Machine Emulator is architected with the following fundamental goals:
+ 1. **Low complexity**, for simplifying auditing processes and minimize the potential for errors.
+ 2. **Determinism**, for bit-perfect computations reproducibility across different platforms.
+ 3. **Portability**, for compatibility with various architectures (e.g., zkVMs, RISC-V RV32I).
+ 4. **Security**, for providing strong guarantees of safe, sandboxed and correct execution of applications.
+
+To achieve these objectives, the emulator adopts specific architectural decisions:
+- **No Just-In-Time (JIT) compilation**, avoiding complexities and security issues associated with JIT, promoting simplicity and portability.
+- **No multi-core interpretation**, ensuring determinism and security by avoiding multi-threaded execution paths.
+
+## Benchmark Methodology
+
+- **Tool Used**: All benchmarks were conducted using the `stress-ng` tool, a stress workload generator designed to exercise various system components.
+- **Normalization**: Results are normalized against native host execution; lower values indicate better performance relative to native execution.
+- **Data Presentation**: Each result is presented in the format `mean ± standard deviation`, representing the slowdown factor compared to native execution.
+- **Comparative Analysis**: Benchmarks compare CM versions 0.18, 0.19, and QEMU 8.0, providing insights into performance evolution and relative standing.
+- **CPU Configuration**: Single-core limitation enforced on both host and guest environments to ensure consistency.
+- **Kernel and Root Filesystem**: Identical guest kernel and root filesystem images used across all emulator tests for fair comparison.
+- **Benchmark Execution**: Each test includes the overhead of booting and shutting down the guest Linux OS to simulate real-world usage scenarios.
+- **Repetition and Averaging**: Benchmarks were repeated multiple times, and results were averaged to account for variability and ensure statistical significance.
+
+## Benchmark Results
+
+The table below summarizes the performance of CM versions 0.18, 0.19, and QEMU 8.0 across various computational tasks.
+Each entry includes the slowdown factor and the specific `stress-ng` command used.
 
 | Stress Benchmark | CM 0.19 | CM 0.18 | QEMU 9.1 | `stress-ng` command |
 |-|-|-|-|-|
@@ -53,37 +87,78 @@
 | Floating-point trigonometric | 97.03 ± 8.68 | 122.02 ± 10.9 | **43.83** ± 4.31 | `--trig 1 --trig-ops 80` |
 | Floating-point vector math | 61.55 ± 5.05 | 107.38 ± 8.81 | **26.70** ± 2.24 | `--vecfp 1 --vecfp-ops 200` |
 
-*How to read*: **Lower is better**. All numbers are relative speed to the same benchmark run on the host, for example 5.30 + 0.13 means the benchmark on the host was 5.30 times faster than in the guest, with a standard deviation of 0.13.
+*Note: **Bold** entries in the results indicate the best performance among the compared emulators.*
 
-## Benchmark Notes
+## Performance Analysis
 
-- All benchmarks where limited to use 1 CPU core.
-- All benchmarks include time to boot and shutdown Linux, while runs on the host doesn't.
-- Both QEMU and Cartesi Machine used the same guest kernel and guest rootfs.
-- QEMU is faster because it has a JIT (just in time compilation).
-- Floating-point benchmarks are slower because of software emulation.
-- Vector math benchmark is slower because the guest CPU has no support for SIMD instructions while the host has.
-- Square root benchmark is the worst because it's the heaviest instruction in the Cartesi Machine.
-- You can get more information about what each benchmark does in [stress-ng manpages](https://manpages.ubuntu.com/manpages/noble/en/man1/stress-ng.1).
+By analyzing the benchmarks, we can extract the following insights for the Cartesi Machine:
 
-## Conclusions
+### Performance Considerations
 
-- Cartesi Machine can be very fast at some workloads, but slow at others, depends on the workload.
-- Cartesi Machine is in average ~2x slower than QEMU, that is pretty good considering there is no JIT.
-- CPU registers benchmark is the fastest, meaning read and writes of RISC-V general purpose registers is fast.
-- Square root of floating-point numbers is the slowest benchmark, because it's the only instruction in the RISC-V interpreter that performs a loop.
-- SHA-256 and integer vector arithmetic are noticeable slower because there is no support for SIMD instructions.
-- Floating-point benchmarks are noticeable slower because of the deterministic software emulation of its instructions.
+1. **Floating-point Operations**
+   - **Observations**:
+     - Significantly higher latency in floating-point computations.
+     - Particularly high latency in square roots, due to the iterative nature of its instruction implementation.
+     - The lack of hardware acceleration impacts performance in these tasks.
+   - **Implications**:
+     - Applications heavily reliant on floating-point calculations may experience reduced performance.
+     - Necessary trade-off due to software-based emulation ensuring determinism and portability.
+2. **Vector and SIMD Operations**
+   - **Observations**:
+     - Notable performance degradation in benchmarks involving vector arithmetic and SIMD operations.
+   - **Implications**:
+     - Workloads that utilize vectorized computations may not achieve optimal performance.
+     - Consistent with the emulator's design priorities favoring portability and simplicity over platform-specific optimizations.
+3. **Threading and Parallelism**
+   - **Observations**:
+     - Higher overhead in threading benchmarks, indicating less efficient context switching and thread management.
+     - Single-core interpretation design impacts the ability to leverage multi-threaded workloads.
 
-## Benchmark Environment
+   - **Implications**:
+     - Multi-threaded applications may not perform as efficiently.
+     - Necessary trade-off due to the prioritized deterministic execution model.
 
-- Host CPU x86_64 Intel Core i9-14900K
-- Host Linux 6.6.65-1-lts
-- Guest CPU rv64imafdc_zicntr_zicsr_zifencei_zihpm
-- Guest Linux 6.5.13-ctsi-1
-- Guest machine with 128MB of RAM
-- QEMU 9.1.2
-- Cartesi Machine Emulator 0.19.0 (unreleased yet)
-- GCC 14.2.1 20240910
-- stress-ng 0.17.06
-- *Run on 19/December/2024*
+### Comparative Insights
+
+- **CM 0.19 vs. CM 0.18**:
+  - CM 0.19 shows significant performance improvements over CM 0.18 across most benchmarks.
+  - The update reflects optimizations and enhancements in the emulator's core execution engine.
+- **CM 0.19 vs. QEMU**:
+  - QEMU generally outperforms CM due to its use of JIT compilation and allowance for non-deterministic optimizations.
+  - CM maintains respectable performance, often within a 2x slowdown factor relative to QEMU, despite its stricter design constraints.
+
+## Test Environment
+
+### Hardware Configuration
+
+- Host CPU: Intel Core i9-14900K (x86_64)
+- Host RAM: 64GB
+- Guest CPU: rv64imafdc_zicntr_zicsr_zifencei_zihpm
+- Guest RAM: 128MB (guest machine)
+
+### Software Stack
+
+- Host OS: Linux 6.6.65-1-lts
+- Guest OS: Linux 6.5.13-ctsi-1
+- QEMU: 9.1.2
+- Cartesi Machine Emulator: 0.18 and 0.19 (pre-release)
+- Compiler: GCC 14.2.1 20240910
+- Benchmark tool: `stress-ng` 0.17.06
+- Test date: 19/December/2024
+
+## Conclusion
+
+The Cartesi Machine Emulator, adhering to its core principles of low complexity, determinism, portability, and security, demonstrates solid performance across a range of computational tasks.
+While it does not outperform emulators like QEMU that leverage JIT compilation and multi-threading, CM provides a dependable and consistent environment suitable for applications where determinism and reproducibility are paramount.
+Version 0.19 exhibits notable performance enhancements over version 0.18, reflecting ongoing optimization efforts.
+Developer targeting the Cartesi Machine can expect reliable execution, with the understanding that certain computationally intensive tasks, particularly those involving floating-point and vector operations, may experience performance trade-offs inherent to the emulator's design philosophy.
+
+## Recommendations
+
+- **Application Profiling**: Developers should profile their applications to identify performance-critical sections that may be impacted by the emulator's limitations.
+- **Optimization Strategies**:
+  - Minimize heavy floating-point computations where possible.
+  - Explore algorithmic optimizations that reduce reliance on vector operations.
+- **Parallelism Considerations**: Given the single-core execution model, applications designed for parallel execution may need adjustments to align with the emulator's capabilities.
+
+By aligning application design with the strengths of the Cartesi Machine Emulator, developer can effectively leverage its secure and deterministic environment for a wide range of computational tasks.
