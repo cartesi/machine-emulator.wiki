@@ -23,7 +23,7 @@ To achieve these objectives, the emulator adopts specific architectural decision
 
 - **Tool Used**: All benchmarks were conducted using the `stress-ng` tool, a stress workload generator designed to exercise various system components.
 - **Normalization**: Results are normalized against native host execution; lower values indicate better performance relative to native execution.
-- **Comparative Analysis**: Benchmarks compare CM versions 0.18, 0.19, and QEMU 8.0, providing insights into performance evolution and relative standing.
+- **Comparative Analysis**: Benchmarks compare CM versions 0.18, 0.19, and QEMU, providing insights into performance evolution and relative standing.
 - **CPU Configuration**: Single-core limitation enforced on both host and guest environments to ensure consistency.
 - **Kernel and Root Filesystem**: Identical guest kernel and root filesystem images used across all emulator tests for fair comparison.
 - **Benchmark Execution**: Each test includes the overhead of booting and shutting down the guest Linux OS.
@@ -31,10 +31,10 @@ To achieve these objectives, the emulator adopts specific architectural decision
 
 ## Benchmark results
 
-The table below summarizes the performance of CM versions 0.18, 0.19, and QEMU 8.0 across various computational tasks.
+The table below summarizes the performance of CM versions 0.18, 0.19, and QEMU across various computational tasks.
 Each entry includes the slowdown factor and the specific `stress-ng` command used.
 
-| Stress Benchmark | CM 0.19 | CM 0.18 | QEMU 9.1 | `stress-ng` command |
+| Stress Benchmark | CM 0.19 | CM 0.18 | QEMU | `stress-ng` command |
 |-|-|-|-|-|
 | Sieve Eratosthenes | 22.30 ± 0.58 | 41.48 ± 1.15 | **5.59** ± 0.15 | `--cpu 1 --cpu-method sieve --cpu-ops 600` |
 | Fibonacci sequence | 15.52 ± 0.16 | 30.27 ± 0.30 | **4.82** ± 0.33 | `--cpu 1 --cpu-method fibonacci --cpu-ops 500` |
@@ -95,7 +95,7 @@ Each entry includes the slowdown factor and the specific `stress-ng` command use
 By analyzing the benchmarks, we can extract the following insights for the Cartesi Machine:
 
 ### 1. **Areas where CM outperforms QEMU**
-Despite generally slower performance due to its design choices prioritizing determinism and security, CM 0.19 notably outperforms QEMU 8.0 in certain benchmarks:
+Despite generally slower performance due to its design choices prioritizing determinism and security, CM 0.19 notably outperforms QEMU in certain benchmarks:
 - **CPU branch prediction**:
   - The simpler execution model of CM may result in more predictable branch behavior, leading to better performance in branch prediction tasks.
 - **CPU pipeline execution**:
@@ -149,7 +149,7 @@ Despite generally slower performance due to its design choices prioritizing dete
 - Host OS: Linux 6.6.65-1-lts
 - Guest OS: Linux 6.5.13-ctsi-1
 - QEMU: 9.1.2
-- Cartesi Machine Emulator: 0.18 and 0.19 (pre-release)
+- Cartesi Machine Emulator: 0.18.1 and 0.19.0 (pre-release)
 - Compiler: GCC 14.2.1 20240910
 - Benchmark tool: `stress-ng` 0.17.06
 - Test date: 19/December/2024
