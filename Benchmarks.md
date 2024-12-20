@@ -69,7 +69,7 @@ Those architectural decisions impact performance compared to other emulators lik
 | Floating-point square root | 183.36 ± 29.42 | 348.78 ± 55.96 | **63.78** ± 10.30 | `--cpu 1 --cpu-method sqrt --cpu-ops 20` |
 | Floating-point FMA | 101.68 ± 5.88 | 135.14 ± 7.61 | **36.92** ± 2.09 | `--fma 1 --fma-ops 100000` |
 | Floating-point math | 110.51 ± 8.23 | 222.73 ± 16.7 | **52.28** ± 3.88 | `--fp 1 --fp-ops 150` |
-| Floating-point matmul | 167.00 ± 10.45 | 338.93 ± 21.22 | **80.57 ±  5.48** | `--cpu 1 --cpu-method matrixprod --cpu-ops 30` |
+| Floating-point matmul | 38.12 ± 0.92 | 49.40 ± 1.78 | **15.53** ± 0.38 | `--matrix 1 --matrix-method prod --matrix-ops 150` |
 | Floating-point trigonometric | 97.03 ± 8.68 | 122.02 ± 10.9 | **43.83** ± 4.31 | `--trig 1 --trig-ops 80` |
 | Floating-point vector math | 61.55 ± 5.05 | 107.38 ± 8.81 | **26.70** ± 2.24 | `--vecfp 1 --vecfp-ops 200` |
 
