@@ -30,14 +30,14 @@ Those architectural decisions impact performance compared to other emulators lik
 | SHA-256 hashing | 41.48 ± 1.50 | 79.25 ± 3.26 | **19.87** ± 0.92 | `--crypt 1 --crypt-method SHA-256 --crypt-ops 500000` |
 | Sieve Eratosthenes | 22.30 ± 0.58 | 41.48 ± 1.15 | **5.59** ± 0.15 | `--cpu 1 --cpu-method sieve --cpu-ops 600` |
 | Fibonacci sequence | 15.52 ± 0.16 | 30.27 ± 0.30 | **4.82** ± 0.33 | `--cpu 1 --cpu-method fibonacci --cpu-ops 500` |
-| Ackermann function | 26.80 ± 0.42 | 40.00 ± 0.63 | **8.32** ± 0.14 | --cpu 1 --cpu-method ackermann --cpu-ops 700 |
-| Collatz | 27.96 ± 0.63 | 53.12 ± 1.18 | **9.05** ± 0.34 | --cpu 1 --cpu-method collatz --cpu-ops 700 |
-| Queens | 12.37 ± 4.40 | 20.11 ± 0.42 | **4.90** ± 0.10 | --cpu 1 --cpu-method queens --cpu-ops 1000 |
-| Parity | 17.71 ± 0.36 | 31.82 ± 0.65 | **3.83** ± 0.09 | --cpu 1 --cpu-method parity --cpu-ops 800 |
-| Pi digits  | 77.95 ± 4.26 | 93.92 ± 5.14 | **36.36** ± 2.07 | --cpu 1 --cpu-method pi --cpu-ops 80 |
-| Fast Fourier Transform | 55.87 ± 1.34 | 89.72 ± 1.87 | **32.35** ± 0.81 | --cpu 1 --cpu-method fft --cpu-ops 400 |
-| Tree data structures | **6.59** ± 0.10 | 9.48 ± 0.15 | 6.67 ± 0.11 | --tree 1 --tree-ops 2 |
-| Binary trees | 10.07 ± 0.17 | 15.32 ± 0.28 | **6.33** ± 0.93 | --tsearch 1 --tsearch-ops 20 |
+| Ackermann function | 26.80 ± 0.42 | 40.00 ± 0.63 | **8.32** ± 0.14 | `--cpu 1 --cpu-method ackermann --cpu-ops 700` |
+| Collatz | 27.96 ± 0.63 | 53.12 ± 1.18 | **9.05** ± 0.34 | `--cpu 1 --cpu-method collatz --cpu-ops 700` |
+| Queens | 12.37 ± 4.40 | 20.11 ± 0.42 | **4.90** ± 0.10 | `--cpu 1 --cpu-method queens --cpu-ops 1000` |
+| Parity | 17.71 ± 0.36 | 31.82 ± 0.65 | **3.83** ± 0.09 | `--cpu 1 --cpu-method parity --cpu-ops 800` |
+| Pi digits  | 77.95 ± 4.26 | 93.92 ± 5.14 | **36.36** ± 2.07 | `--cpu 1 --cpu-method pi --cpu-ops 80` |
+| Fast Fourier Transform | 55.87 ± 1.34 | 89.72 ± 1.87 | **32.35** ± 0.81 | `--cpu 1 --cpu-method fft --cpu-ops 400` |
+| Tree data structures | **6.59** ± 0.10 | 9.48 ± 0.15 | 6.67 ± 0.11 | `--tree 1 --tree-ops 2` |
+| Binary trees | 10.07 ± 0.17 | 15.32 ± 0.28 | **6.33** ± 0.93 | `--tsearch 1 --tsearch-ops 20` |
 | CPU `int8` arithmetic | 29.95 ± 0.92 | 59.24 ± 1.93 | **14.48** ± 0.45 | `--cpu 1 --cpu-method int8 --cpu-ops 700` |
 | CPU `int32` arithmetic | 28.46 ± 0.88 | 54.60 ± 1.64 | **13.95** ± 0.42 | `--cpu 1 --cpu-method int32 --cpu-ops 700` |
 | CPU `int64` arithmetic | 27.78 ± 0.36 | 54.35 ± 0.74 | **13.41** ± 0.17 | `--cpu 1 --cpu-method int64 --cpu-ops 700` |
