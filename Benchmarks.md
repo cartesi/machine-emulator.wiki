@@ -6,15 +6,17 @@ This document presents performance benchmarks for the Cartesi Machine Emulator (
 
 Before reading the benchmark results, it is essential to understand the design philosophy of the Cartesi Machine Emulator, it's architected with the following fundamental goals:
  1. **Low complexity**, for simplifying auditing processes and minimize the potential for errors.
- 2. **Determinism**, for bit-perfect computations reproducibility across different platforms.
+ 2. **Determinism**, for reproducible computations across different platforms.
  3. **Portability**, for compatibility with various architectures (e.g., zkVMs, RISC-V RV32I).
- 4. **Security**, for providing strong guarantees of safe, sandboxed and correct execution of applications.
+ 4. **Security**, for providing strong guarantees of safe and correct execution of applications.
  5. **Verifiability**, for enabling verification of state transitions during on-chain fraud proofs.
 
 To achieve these objectives, the emulator adopts specific architectural decisions:
 - **No Just-In-Time (JIT) compilation**, avoiding complexities and security issues.
 - **No floating-point hardware acceleration**, as it can lead to non-deterministic results across different hardware.
-- **No multi-core interpretation**, ensuring determinism and security.
+- **No multi-core interpretation**, also avoiding complexity and ensuring determinism.
+
+Those architectural decisions impact performance compared to other emulators like QEMU, which employs JIT compilation and non-deterministic optimizations.
 
 ## Benchmark results
 
@@ -98,12 +100,12 @@ These benchmarks are related to CPU branch prediction and CPU caching.
 The emulator's simpler execution model may lead to more predictable branch behavior and consistent memory access patterns, giving it an advantage over QEMU's more complex and dynamic optimizations.
 
 ### 2. **Floating-point operations**
-Observations indicate significantly higher latency in all floating-point computations, especially in square roots due to the iterative nature of their implementation.
+Higher latency is observed in all floating-point benchmarks, especially in the square root benchmark due to the iterative nature of its implementation.
 This is a necessary trade-off to ensure determinism and portability through software-based emulation.
 
 ### 3. **Vector and SIMD operations**
 Notable performance degradation is observed in benchmarks involving vector arithmetic and SIMD operations.
-This is consistent with the emulator's design priorities, which favor portability and simplicity over platform-specific optimizations.
+This is a necessary trade-off to favor portability and simplicity over platform-specific optimizations.
 
 ### 4. **Threading and parallelism**
 Higher overhead in threading benchmarks indicates less efficient context switching and thread management, and the single-core interpretation design impacts the ability to leverage multi-threaded workloads.
