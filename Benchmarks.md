@@ -22,14 +22,22 @@ Those architectural decisions impact performance compared to other emulators lik
 
 | Stress Benchmark | CM 0.19 | CM 0.18 | QEMU | `stress-ng` command |
 |-|-|-|-|-|
-| Sieve Eratosthenes | 22.30 ± 0.58 | 41.48 ± 1.15 | **5.59** ± 0.15 | `--cpu 1 --cpu-method sieve --cpu-ops 600` |
-| Fibonacci sequence | 15.52 ± 0.16 | 30.27 ± 0.30 | **4.82** ± 0.33 | `--cpu 1 --cpu-method fibonacci --cpu-ops 500` |
 | Heapsort | 12.81 ± 0.12 | 22.66 ± 0.36 | **6.67** ± 0.07 | `--heapsort 1 --heapsort-ops 5` |
 | JPEG compression | 50.53 ± 1.89 | 76.74 ± 2.87 | **25.03** ± 0.94 | `--jpeg 1 --jpeg-ops 15` |
 | Zlib compression | 7.82 ± 0.26 | 13.60 ± 0.45 | **4.01** ± 0.14 | `--zlib 1 --zlib-ops 30` |
 | Quicksort | 18.38 ± 0.24 | 30.54 ± 0.20 | **10.29** ± 0.08 | `--qsort 1 --qsort-ops 8` |
 | Hashing functions | 16.35 ± 0.38 | 29.98 ± 0.64 | **6.45** ± 0.14 | `--hash 1 --hash-ops 70000` |
 | SHA-256 hashing | 41.48 ± 1.50 | 79.25 ± 3.26 | **19.87** ± 0.92 | `--crypt 1 --crypt-method SHA-256 --crypt-ops 500000` |
+| Sieve Eratosthenes | 22.30 ± 0.58 | 41.48 ± 1.15 | **5.59** ± 0.15 | `--cpu 1 --cpu-method sieve --cpu-ops 600` |
+| Fibonacci sequence | 15.52 ± 0.16 | 30.27 ± 0.30 | **4.82** ± 0.33 | `--cpu 1 --cpu-method fibonacci --cpu-ops 500` |
+| Ackermann function | 26.80 ± 0.42 | 40.00 ± 0.63 | **8.32** ± 0.14 | --cpu 1 --cpu-method ackermann --cpu-ops 700 |
+| Collatz | 27.96 ± 0.63 | 53.12 ± 1.18 | **9.05** ± 0.34 | --cpu 1 --cpu-method collatz --cpu-ops 700 |
+| Queens | 12.37 ± 4.40 | 20.11 ± 0.42 | **4.90** ± 0.10 | --cpu 1 --cpu-method queens --cpu-ops 1000 |
+| Parity | 17.71 ± 0.36 | 31.82 ± 0.65 | **3.83** ± 0.09 | --cpu 1 --cpu-method parity --cpu-ops 800 |
+| Pi digits  | 77.95 ± 4.26 | 93.92 ± 5.14 | **36.36** ± 2.07 | --cpu 1 --cpu-method pi --cpu-ops 80 |
+| Fast Fourier Transform | 55.87 ± 1.34 | 89.72 ± 1.87 | **32.35** ± 0.81 | --cpu 1 --cpu-method fft --cpu-ops 400 |
+| Tree data structures | **6.59** ± 0.10 | 9.48 ± 0.15 | 6.67 ± 0.11 | --tree 1 --tree-ops 2 |
+| Binary trees | 10.07 ± 0.17 | 15.32 ± 0.28 | **6.33** ± 0.93 | --tsearch 1 --tsearch-ops 20 |
 | CPU `int8` arithmetic | 29.95 ± 0.92 | 59.24 ± 1.93 | **14.48** ± 0.45 | `--cpu 1 --cpu-method int8 --cpu-ops 700` |
 | CPU `int32` arithmetic | 28.46 ± 0.88 | 54.60 ± 1.64 | **13.95** ± 0.42 | `--cpu 1 --cpu-method int32 --cpu-ops 700` |
 | CPU `int64` arithmetic | 27.78 ± 0.36 | 54.35 ± 0.74 | **13.41** ± 0.17 | `--cpu 1 --cpu-method int64 --cpu-ops 700` |
@@ -39,7 +47,7 @@ Those architectural decisions impact performance compared to other emulators lik
 | CPU looping | 11.14 ± 0.12 | 24.17 ± 0.28 | **3.08** ± 0.03 | `--cpu 1 --cpu-method loop --cpu-ops 800` |
 | CPU NO-OP instruction | 16.77 ± 0.22 | 37.46 ± 0.49 | **2.13** ± 0.04 | `--nop 1 --nop-ops 100000` |
 | CPU atomic operations | 4.79 ± 0.22 | 4.90 ± 0.23 | **1.64** ± 0.08 | `--atomic 1 --atomic-ops 500` |
-| CPU branching prediction | **2.99** ± 0.01 | 5.40 ± 0.05 | 10.37 ± 0.13 | `--branch 1 --branch-ops 300000` |
+| CPU branch prediction | **2.99** ± 0.01 | 5.40 ± 0.05 | 10.37 ± 0.13 | `--branch 1 --branch-ops 300000` |
 | CPU cache trashing | 14.63 ± 0.07 | 21.42 ± 0.08 | **8.42** ± 0.06 | `--cache 1 --cache-ops 150000` |
 | CPU cache line | 47.42 ± 2.10 | 79.50 ± 3.53 | **12.22** ± 0.55 | `--cacheline 1 --cacheline-ops 125` |
 | CPU read cycle | 96.83 ± 10.5 | 162.35 ± 17.7 | **14.91** ± 1.64 | `--clock 1 --clock-ops 2000` |
@@ -91,6 +99,7 @@ Those architectural decisions impact performance compared to other emulators lik
 
 ### 1. **Areas where CM outperforms QEMU**
 Despite generally slower performance due to its design philosophy, CM 0.19 notably outperforms QEMU in certain benchmarks:
+- Tree data structures
 - CPU branch prediction
 - CPU pipeline execution
 - CPU icache branching
