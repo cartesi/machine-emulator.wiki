@@ -25,7 +25,7 @@ cd machine-emulator
 
 ### 3. Download boost and other dependencies:
 ```
-make downloads bundle-boost
+make bundle-boost
 ```
 
 ### 4. Compile `libcartesi.a`
