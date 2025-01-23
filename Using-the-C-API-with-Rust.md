@@ -89,7 +89,7 @@ fn main() {
 
     // Read and print machine cycles
     let mut mcycle: u64 = 0;
-    if unsafe { cartesi::cm_read_mcycle(machine, &mut mcycle) } != cartesi::CM_ERROR_OK {
+    if unsafe { cartesi::cm_read_reg(machine, cartesi::CM_REG_MCYCLE, &mut mcycle) } != cartesi::CM_ERROR_OK {
         panic!("failed to read machine cycle: {}", get_last_error_message());
     }
     println!("Cycles: {}", mcycle);
@@ -192,7 +192,7 @@ fn main() {
 
     // Read and print machine cycles
     let mut mcycle: u64 = 0;
-    if unsafe { cartesi::cm_read_mcycle(machine, &mut mcycle) } != cartesi::CM_ERROR_OK {
+    if unsafe { cartesi::cm_read_reg(machine, cartesi::CM_REG_MCYCLE, &mut mcycle) } != cartesi::CM_ERROR_OK {
         panic!("failed to read machine cycle: {}", get_last_error_message());
     }
     println!("Cycles: {}", mcycle);
