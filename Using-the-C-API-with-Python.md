@@ -41,10 +41,13 @@ typedef enum {
     CM_BREAK_REASON_YIELDED_SOFTLY,
     CM_BREAK_REASON_REACHED_TARGET_MCYCLE,
 } cm_break_reason;
+typedef enum {
+    CM_REG_MCYCLE = 69,
+} cm_reg;
 const char* cm_get_last_error_message();
-cm_error cm_create(const char *config, const char *options, cm_machine **machine);
-void cm_destroy(cm_machine *machine, bool keep_machine);
-cm_error cm_read_mcycle(cm_machine *machine, uint64_t *mcycle);
+cm_error cm_create_new(const char *config, const char *options, cm_machine **machine);
+void cm_delete(cm_machine *machine);
+cm_error cm_read_reg(cm_machine *machine, cm_reg reg, uint64_t *mcycle);
 cm_error cm_run(cm_machine *machine, uint64_t max_cycles, cm_break_reason *break_reason);
 """)
 
@@ -70,9 +73,9 @@ config = """{
 
 # Create a new machine
 machine_out = ffi.new("cm_machine **")
-if C.cm_create(config.encode(), ffi.NULL, machine_out) != C.CM_ERROR_OK:
+if C.cm_create_new(config.encode(), ffi.NULL, machine_out) != C.CM_ERROR_OK:
     raise Exception(f"failed to create machine: {ffi.string(C.cm_get_last_error_message()).decode()}")
-machine = ffi.gc(machine_out[0], lambda m: C.cm_destroy(m, False))
+machine = ffi.gc(machine_out[0], lambda m: C.cm_delete(m))
 
 # Run the machine
 break_reason_out = ffi.new("cm_break_reason *")
@@ -96,7 +99,7 @@ else:
 
 # Read and print machine cycles
 mcycle_out = ffi.new("uint64_t *")
-if C.cm_read_mcycle(machine, mcycle_out) != C.CM_ERROR_OK:
+if C.cm_read_reg(machine, C.CM_REG_MCYCLE, mcycle_out) != C.CM_ERROR_OK:
     raise Exception(f"failed to read machine cycle: {ffi.string(C.cm_get_last_error_message()).decode()}")
 mcycle = mcycle_out[0]
 print(f"Cycles: {mcycle}")
@@ -104,7 +107,7 @@ print(f"Cycles: {mcycle}")
 
 Compile and run with:
 ```sh
-node example.js
+pyhton example.py
 ```
 
 You should get the following output:
