@@ -37,7 +37,7 @@ func main() {
 
   // Create a new machine
   var machine *C.cm_machine
-  if C.cm_create(C.CString(config), C.CString(runtime_config), &machine) != C.CM_ERROR_OK {
+  if C.cm_create_new(C.CString(config), C.CString(runtime_config), &machine) != C.CM_ERROR_OK {
     log.Fatal("failed to create machine: ", C.GoString(C.cm_get_last_error_message()))
   }
   defer C.cm_delete(machine)
@@ -67,7 +67,7 @@ func main() {
 
   // Read and print machine cycles
   var mcycle C.uint64_t
-  if (C.cm_read_mcycle(machine, &mcycle) != C.CM_ERROR_OK) {
+  if (C.cm_read_reg(machine, C.CM_REG_MCYCLE, &mcycle) != C.CM_ERROR_OK) {
     log.Fatal("failed to read machine cycle: ", C.GoString(C.cm_get_last_error_message()))
   }
   fmt.Println("Cycles:", mcycle)
@@ -118,7 +118,7 @@ func main() {
 
   // Create a new machine
   var machine *C.cm_machine
-  if C.cm_create(C.CString(config), C.CString(runtime_config), &machine) != C.CM_ERROR_OK {
+  if C.cm_create_new(C.CString(config), C.CString(runtime_config), &machine) != C.CM_ERROR_OK {
     log.Fatal("failed to create machine: ", C.GoString(C.cm_get_last_error_message()))
   }
   defer C.cm_delete(machine)
@@ -172,7 +172,7 @@ func main() {
 
   // Read and print machine cycles
   var mcycle C.uint64_t
-  if (C.cm_read_mcycle(machine, &mcycle) != C.CM_ERROR_OK) {
+  if (C.cm_read_reg(machine, C.CM_REG_MCYCLE, &mcycle) != C.CM_ERROR_OK) {
     log.Fatal("failed to read machine cycle: ", C.GoString(C.cm_get_last_error_message()))
   }
   fmt.Println("Cycles:", mcycle)
