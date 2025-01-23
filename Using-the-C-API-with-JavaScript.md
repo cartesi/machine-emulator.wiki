@@ -32,13 +32,14 @@ const CM_BREAK_REASON_YIELDED_MANUALLY = 2
 const CM_BREAK_REASON_YIELDED_AUTOMATICALLY = 3
 const CM_BREAK_REASON_YIELDED_SOFTLY = 4
 const CM_BREAK_REASON_REACHED_TARGET_MCYCLE = 5
+const CM_REG_MCYCLE = 69
 const cm_machine = koffi.opaque('cm_machine')
 const cm_break_reason = koffi.alias('cm_break_reason', 'int32_t')
 const cm_get_last_error_message = cartesi.func('const char *cm_get_last_error_message()')
-const cm_create = cartesi.func('int32_t cm_create(const char *config, const char *runtime_config, _Out_ cm_machine **new_machine)')
+const cm_create_new = cartesi.func('int32_t cm_create_new(const char *config, const char *runtime_config, _Out_ cm_machine **new_machine)')
 const cm_delete = cartesi.func('void cm_delete(cm_machine *m)')
 const cm_run = cartesi.func('int32_t cm_run(cm_machine *m, uint64_t mcycle_end, _Out_ cm_break_reason *break_reason)')
-const cm_read_mcycle = cartesi.func('int32_t cm_read_mcycle(const cm_machine *m, _Out_ uint64_t *val)')
+const cm_read_reg = cartesi.func('int32_t cm_read_reg(const cm_machine *m, int32_t reg, _Out_ uint64_t *val)')
 
 // Set machine configuration
 const config = {
@@ -57,7 +58,7 @@ const runtime_config = {}
 
 // Create a new machine
 let machine_out = [null]
-if (cm_create(JSON.stringify(config), JSON.stringify(runtime_config), machine_out) != CM_ERROR_OK) {
+if (cm_create_new(JSON.stringify(config), JSON.stringify(runtime_config), machine_out) != CM_ERROR_OK) {
   throw new Error(`failed to create machine: ${cm_get_last_error_message()}`)
 }
 let machine = machine_out[0]
@@ -96,7 +97,7 @@ try {
 
   // Read and print machine cycles
   let mcycle_out = [null]
-  if (cm_read_mcycle(machine, mcycle_out) != CM_ERROR_OK) {
+  if (cm_read_reg(machine, CM_REG_MCYCLE, mcycle_out) != CM_ERROR_OK) {
     throw new Error(`failed to read machine cycle: ${cm_get_last_error_message()}`)
   }
   let mcycle = mcycle_out[0]
@@ -135,13 +136,14 @@ const CM_BREAK_REASON_YIELDED_MANUALLY = 2
 const CM_BREAK_REASON_YIELDED_AUTOMATICALLY = 3
 const CM_BREAK_REASON_YIELDED_SOFTLY = 4
 const CM_BREAK_REASON_REACHED_TARGET_MCYCLE = 5
+const CM_REG_MCYCLE = 69
 const cm_machine = koffi.opaque('cm_machine')
 const cm_break_reason = koffi.alias('cm_break_reason', 'int32_t')
 const cm_get_last_error_message = cartesi.func('const char *cm_get_last_error_message()')
-const cm_create = cartesi.func('int32_t cm_create(const char *config, const char *runtime_config, _Out_ cm_machine **new_machine)')
+const cm_create_new = cartesi.func('int32_t cm_create_new(const char *config, const char *runtime_config, _Out_ cm_machine **new_machine)')
 const cm_delete = cartesi.func('void cm_delete(cm_machine *m)')
 const cm_run = cartesi.func('int32_t cm_run(cm_machine *m, uint64_t mcycle_end, _Out_ cm_break_reason *break_reason)')
-const cm_read_mcycle = cartesi.func('int32_t cm_read_mcycle(const cm_machine *m, _Out_ uint64_t *val)')
+const cm_read_reg = cartesi.func('int32_t cm_read_reg(const cm_machine *m, int32_t reg, _Out_ uint64_t *val)')
 const cm_receive_cmio_request = cartesi.func('int32_t cm_receive_cmio_request(const cm_machine *m, _Out_ uint8_t *cmd, _Out_ uint16_t *reason, uint8_t *data, _Inout_ uint64_t *length)')
 const cm_send_cmio_response = cartesi.func('int32_t cm_send_cmio_response(cm_machine *m, uint16_t reason, const uint8_t *data, uint64_t length)')
 
@@ -162,7 +164,7 @@ const runtime_config = {}
 
 // Create a new machine
 let machine_out = [null]
-if (cm_create(JSON.stringify(config), JSON.stringify(runtime_config), machine_out) != CM_ERROR_OK) {
+if (cm_create_new(JSON.stringify(config), JSON.stringify(runtime_config), machine_out) != CM_ERROR_OK) {
   throw new Error(`failed to create machine: ${cm_get_last_error_message()}`)
 }
 let machine = machine_out[0]
@@ -226,7 +228,7 @@ try {
 
   // Read and print machine cycles
   let mcycle_out = [null]
-  if (cm_read_mcycle(machine, mcycle_out) != CM_ERROR_OK) {
+  if (cm_read_reg(machine, CM_REG_MCYCLE, mcycle_out) != CM_ERROR_OK) {
     throw new Error(`failed to read machine cycle: ${cm_get_last_error_message()}`)
   }
   let mcycle = mcycle_out[0]
