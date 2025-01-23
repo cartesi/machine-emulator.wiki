@@ -40,7 +40,7 @@ print(({
   [cartesi.BREAK_REASON_FAILED] = 'Interpreter failed\n',
 })[break_reason])
 -- Read and print machine cycles
-print('Cycles: '..machine:read_mcycle())
+print('Cycles: '..machine:read_reg('mcycle'))
 ```
 
 Compile and run with:
@@ -96,7 +96,7 @@ print(({
   [cartesi.BREAK_REASON_FAILED] = 'Interpreter failed\n',
 })[break_reason])
 -- Read and print machine cycles
-print('Cycles: '..machine:read_mcycle())
+print('Cycles: '..machine:read_reg('mcycle'))
 ```
 
 Compile and run with:
