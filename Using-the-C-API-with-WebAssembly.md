@@ -127,7 +127,7 @@ int main() {
     cm_delete(machine);
     return 1;
   }
-  printf("Cycles: %lu\n", mcycle);
+  printf("Cycles: %lu\n", (unsigned long)mcycle);
 
   // Cleanup and exit
   cm_delete(machine);
@@ -139,7 +139,7 @@ Before compiling, make sure you have `linux.bin` and `rootfs.ext2` files availab
 You can download them with:
 
 ```sh
-wget -O rootfs.ext2 https://github.com/cartesi/machine-guest-tools/releases/download/v0.17.0/rootfs-tools-v0.17.0.ext2
+wget -O rootfs.ext2 https://github.com/cartesi/machine-guest-tools/releases/download/v0.17.1/rootfs-tools.ext2
 wget -O linux.bin https://github.com/cartesi/machine-linux-image/releases/download/v0.20.0/linux-6.5.13-ctsi-1-v0.20.0.bin
 ```
 
@@ -151,8 +151,8 @@ emcc test.c -o test.html \
     -I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi \
     --embed-file linux.bin@linux.bin \
     --embed-file rootfs.ext2@rootfs.ext2 \
-    -sSTACK_SIZE=4MB \
-    -sTOTAL_MEMORY=512MB \
+    -sTOTAL_STACK=4MB \
+    -sTOTAL_MEMORY=1024MB \
     -sNO_DISABLE_EXCEPTION_CATCHING
 ```
 
@@ -177,12 +177,12 @@ If everything works, a page will open in your web browser, and after a few secon
 Linux localhost.localdomain 6.5.13-ctsi-1 #1 Mon, 15 Apr 2024 15:09:27 +0000 riscv64 riscv64 riscv64 GNU/Linux
 Hello from inside!
 Halted
-Cycles: 57163710
+Cycles: 57170090
 ```
 
 Here is a screenshot:
 
-![image](https://github.com/cartesi/machine-emulator/assets/322030/f8c573ba-439a-4a7d-88be-87840bb0ac73)
+![image](https://github.com/user-attachments/assets/e865d6a3-b898-4664-ae22-969b02bb467d)
 
 ### Compile options
 
@@ -191,8 +191,8 @@ When compiling with `emcc` a few options were used, here is the reason for each 
 - `-O3` optimizes the build. It's recommended to always generate optimized builds for WASM, otherwise the WASM file will be too big and slow, some browsers may even fail to load.
 - `-I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi` exposes the libcartesi headers and library for linking.
 - `--embed-file` options will bundle kernel and rootfs files used by the machine.
-- `-sSTACK_SIZE=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
-- `-sTOTAL_MEMORY=512MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
+- `-sTOTAL_SIZE=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
+- `-sTOTAL_MEMORY=1024MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
 - `-sNO_DISABLE_EXCEPTION_CATCHING` helps on giving tracebacks for any error in case of any.
 
 ### Machine interoperability with HTML5
