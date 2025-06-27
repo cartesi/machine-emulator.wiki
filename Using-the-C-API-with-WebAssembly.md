@@ -191,7 +191,7 @@ When compiling with `emcc` a few options were used, here is the reason for each 
 - `-O3` optimizes the build. It's recommended to always generate optimized builds for WASM, otherwise the WASM file will be too big and slow, some browsers may even fail to load.
 - `-I./wasm-pkg/usr/include -L./wasm-pkg/usr/lib -lcartesi` exposes the libcartesi headers and library for linking.
 - `--embed-file` options will bundle kernel and rootfs files used by the machine.
-- `-sTOTAL_SIZE=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
+- `-sTOTAL_STACK=4MB` is mandatory, otherwise the "stack size" will be too small for running the emulator.
 - `-sTOTAL_MEMORY=1024MB` is mandatory, otherwise WASM memory will be too small for running the machine, this can be adjusted though depending on the size of kernel, rootfs and machine memory.
 - `-sNO_DISABLE_EXCEPTION_CATCHING` helps on giving tracebacks for any error in case of any.
 
