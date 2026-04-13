@@ -5,7 +5,7 @@ Before trying this example first make sure:
 - You have `linux.bin` and `rootfs.ext2` images available locally (you could copy them from your installation).
 - You have a Lua 5.4 installed.
 - The `LUA_CPATH_5_4` is able to find `cartesi.so` (default for global installations).
-- You are using Cartesi Machine 0.20+ (contains the new C API, it's not released yet).
+- You are using Cartesi Machine 0.20.x
 
 ## Hello example
 
@@ -19,10 +19,10 @@ local config = {
     entrypoint = [[echo Hello from inside!]]
   },
   flash_drive = {
-    {image_filename = "rootfs.ext2"},
+    {backing_store = {data_filename = "rootfs.ext2"}},
   },
   ram = {
-    image_filename = "linux.bin",
+    backing_store = {data_filename = "linux.bin"},
     length = 0x8000000,
   },
 }
@@ -67,10 +67,10 @@ local config = {
     entrypoint = [[echo '{"domain":16,"id":"'$(echo -n Hello from inside! | hex --encode)'"}' | rollup gio | grep -Eo '0x[0-9a-f]+' | tr -d '\n' | hex --decode; echo]]
   },
   flash_drive = {
-    {image_filename = "rootfs.ext2"},
+    {backing_store = {data_filename = "rootfs.ext2"}},
   },
   ram = {
-    image_filename = "linux.bin",
+    backing_store = {data_filename = "linux.bin"},
     length = 0x8000000,
   },
 }

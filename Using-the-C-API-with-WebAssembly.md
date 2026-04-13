@@ -20,11 +20,11 @@ If you are not downloading `add-generated-files.diff` files for your Emulator re
 ### 2. Clone:
 ```sh
 # clone a stable branch of the emulator
-git clone --branch v0.19.0 https://github.com/cartesi/machine-emulator.git
+git clone --branch v0.20.0 https://github.com/cartesi/machine-emulator.git
 cd machine-emulator
 
 # patch the sources with required generated files (you can skip this step if you have Docker)
-wget https://github.com/cartesi/machine-emulator/releases/download/v0.19.0/add-generated-files.diff
+wget https://github.com/cartesi/machine-emulator/releases/download/v0.20.0/add-generated-files.diff
 git apply add-generated-files.diff
 
 # bundle dependencies
@@ -74,17 +74,17 @@ int main() {
       \"entrypoint\": \"uname -a; echo Hello from inside!\"\
     },\
     \"flash_drive\": [\
-      {\"image_filename\": \"rootfs.ext2\"}\
+      {\"backing_store\": {\"data_filename\": \"rootfs.ext2\"}}\
     ],\
     \"ram\": {\
       \"length\": 134217728,\
-      \"image_filename\": \"linux.bin\"\
+      \"backing_store\": {\"data_filename\": \"linux.bin\"}\
     }\
   }";
 
   // Create a new machine
   cm_machine *machine = NULL;
-  if (cm_create_new(config, NULL, &machine) != CM_ERROR_OK) {
+  if (cm_create_new(config, NULL, NULL, &machine) != CM_ERROR_OK) {
     printf("failed to create machine: %s\n", cm_get_last_error_message());
     return 1;
   }

@@ -4,7 +4,7 @@ Before trying this example first make sure:
 - You have Cartesi Machine installed globally in your system.
 - You have `linux.bin` and `rootfs.ext2` images available locally (you could copy them from your installation).
 - You have a C compiler.
-- You are using Cartesi Machine 0.19+ (contains the new C API, it's not released yet).
+- You are using Cartesi Machine 0.20.x
 
 ## Hello example
 
@@ -22,17 +22,17 @@ int main() {
       \"entrypoint\": \"echo Hello from inside!\"\
     },\
     \"flash_drive\": [\
-      {\"image_filename\": \"rootfs.ext2\"}\
+      {\"backing_store\": {\"data_filename\": \"rootfs.ext2\"}}\
     ],\
     \"ram\": {\
       \"length\": 134217728,\
-      \"image_filename\": \"linux.bin\"\
+      \"backing_store\": {\"data_filename\": \"linux.bin\"}\
     }\
   }";
 
   // Create a new machine
   cm_machine *machine = NULL;
-  if (cm_create_new(config, NULL, &machine) != CM_ERROR_OK) {
+  if (cm_create_new(config, NULL, NULL, &machine) != CM_ERROR_OK) {
     printf("failed to create machine: %s\n", cm_get_last_error_message());
     return 1;
   }
@@ -112,17 +112,17 @@ int main() {
       \"entrypoint\": \"echo '{\\\"domain\\\":16,\\\"id\\\":\\\"'$(echo -n Hello from inside! | hex --encode)'\\\"}' | rollup gio | grep -Eo '0x[0-9a-f]+' | tr -d '\\n' | hex --decode; echo\"\
     },\
     \"flash_drive\": [\
-      {\"image_filename\": \"rootfs.ext2\"}\
+      {\"backing_store\": {\"data_filename\": \"rootfs.ext2\"}}\
     ],\
     \"ram\": {\
       \"length\": 134217728,\
-      \"image_filename\": \"linux.bin\"\
+      \"backing_store\": {\"data_filename\": \"linux.bin\"}\
     }\
   }";
 
   // Create a new machine
   cm_machine *machine = NULL;
-  if (cm_create_new(config, NULL, &machine) != CM_ERROR_OK) {
+  if (cm_create_new(config, NULL, NULL, &machine) != CM_ERROR_OK) {
     printf("failed to create machine: %s\n", cm_get_last_error_message());
     return 1;
   }

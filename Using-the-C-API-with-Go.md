@@ -4,7 +4,7 @@ Before trying this example first make sure:
 - You have Cartesi Machine installed globally in your system.
 - You have `linux.bin` and `rootfs.ext2` images available locally (you could copy them from your installation).
 - You have a Go compiler.
-- You are using Cartesi Machine 0.19+ (contains the new C API, it's not released yet).
+- You are using Cartesi Machine 0.20.x
 
 ## Hello example
 
@@ -26,18 +26,18 @@ func main() {
       "entrypoint": "echo Hello from inside!"
     },
     "flash_drive": [
-      {"image_filename": "rootfs.ext2"}
+        {"backing_store": {"data_filename": "rootfs.ext2"}}
     ],
     "ram": {
-      "length": 134217728,
-      "image_filename": "linux.bin"
+        "length": 134217728,
+        "backing_store": {"data_filename": "linux.bin"}
     }
   }`
   runtime_config := "{}"
 
   // Create a new machine
   var machine *C.cm_machine
-  if C.cm_create_new(C.CString(config), C.CString(runtime_config), &machine) != C.CM_ERROR_OK {
+  if C.cm_create_new(C.CString(config), C.CString(runtime_config), (*C.char)(C.NULL), &machine) != C.CM_ERROR_OK {
     log.Fatal("failed to create machine: ", C.GoString(C.cm_get_last_error_message()))
   }
   defer C.cm_delete(machine)
@@ -107,18 +107,18 @@ func main() {
       "entrypoint": "echo '{\"domain\":16,\"id\":\"'$(echo -n Hello from inside! | hex --encode)'\"}' | rollup gio | grep -Eo '0x[0-9a-f]+' | tr -d '\n' | hex --decode; echo"
     },
     "flash_drive": [
-      {"image_filename": "rootfs.ext2"}
+        {"backing_store": {"data_filename": "rootfs.ext2"}}
     ],
     "ram": {
-      "length": 134217728,
-      "image_filename": "linux.bin"
+        "length": 134217728,
+        "backing_store": {"data_filename": "linux.bin"}
     }
   }`
   runtime_config := "{}"
 
   // Create a new machine
   var machine *C.cm_machine
-  if C.cm_create_new(C.CString(config), C.CString(runtime_config), &machine) != C.CM_ERROR_OK {
+  if C.cm_create_new(C.CString(config), C.CString(runtime_config), (*C.char)(C.NULL), &machine) != C.CM_ERROR_OK {
     log.Fatal("failed to create machine: ", C.GoString(C.cm_get_last_error_message()))
   }
   defer C.cm_delete(machine)

@@ -4,7 +4,7 @@ Before trying this example first make sure:
 - You have Cartesi Machine installed globally in your system.
 - You have `linux.bin` and `rootfs.ext2` images available locally (you could copy them from your installation).
 - You have Python 3.8+ installed.
-- You are using Cartesi Machine 0.19+ (contains the new C API, it's not released yet).
+- You are using Cartesi Machine 0.20.x
 
 ## Binding with FFI
 
@@ -45,7 +45,7 @@ typedef enum {
     CM_REG_MCYCLE = 69,
 } cm_reg;
 const char* cm_get_last_error_message();
-cm_error cm_create_new(const char *config, const char *options, cm_machine **machine);
+cm_error cm_create_new(const char *config, const char *runtime_config, const char *dir, cm_machine **machine);
 void cm_delete(cm_machine *machine);
 cm_error cm_read_reg(cm_machine *machine, cm_reg reg, uint64_t *mcycle);
 cm_error cm_run(cm_machine *machine, uint64_t max_cycles, cm_break_reason *break_reason);
@@ -63,17 +63,17 @@ config = """{
         "entrypoint": "echo Hello from inside!"
     },
     "flash_drive": [
-        {"image_filename": "rootfs.ext2"}
+        {"backing_store": {"data_filename": "rootfs.ext2"}}
     ],
     "ram": {
         "length": 134217728,
-        "image_filename": "linux.bin"
+        "backing_store": {"data_filename": "linux.bin"}
     }
 }"""
 
 # Create a new machine
 machine_out = ffi.new("cm_machine **")
-if C.cm_create_new(config.encode(), ffi.NULL, machine_out) != C.CM_ERROR_OK:
+if C.cm_create_new(config.encode(), ffi.NULL, ffi.NULL, machine_out) != C.CM_ERROR_OK:
     raise Exception(f"failed to create machine: {ffi.string(C.cm_get_last_error_message()).decode()}")
 machine = ffi.gc(machine_out[0], lambda m: C.cm_delete(m))
 
@@ -107,7 +107,7 @@ print(f"Cycles: {mcycle}")
 
 Compile and run with:
 ```sh
-pyhton example.py
+python example.py
 ```
 
 You should get the following output:

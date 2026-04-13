@@ -3,8 +3,8 @@
 Before trying this example first make sure:
 - You have Cartesi Machine installed globally in your system.
 - You have `linux.bin` and `rootfs.ext2` images available locally (you could copy them from your installation).
-- You have a Node 20.x+ installed.
-- You are using Cartesi Machine 0.19+ (contains the new C API, it's not released yet).
+- You have a Node 24.x+ installed.
+- You are using Cartesi Machine 0.20.x
 
 ## Binding with FFI
 
@@ -36,7 +36,7 @@ const CM_REG_MCYCLE = 69
 const cm_machine = koffi.opaque('cm_machine')
 const cm_break_reason = koffi.alias('cm_break_reason', 'int32_t')
 const cm_get_last_error_message = cartesi.func('const char *cm_get_last_error_message()')
-const cm_create_new = cartesi.func('int32_t cm_create_new(const char *config, const char *runtime_config, _Out_ cm_machine **new_machine)')
+const cm_create_new = cartesi.func('int32_t cm_create_new(const char *config, const char *runtime_config, const char *dir, _Out_ cm_machine **new_machine)')
 const cm_delete = cartesi.func('void cm_delete(cm_machine *m)')
 const cm_run = cartesi.func('int32_t cm_run(cm_machine *m, uint64_t mcycle_end, _Out_ cm_break_reason *break_reason)')
 const cm_read_reg = cartesi.func('int32_t cm_read_reg(const cm_machine *m, int32_t reg, _Out_ uint64_t *val)')
@@ -47,18 +47,18 @@ const config = {
     entrypoint: "echo Hello from inside!",
   },
   flash_drive: [
-    {image_filename: "rootfs.ext2"},
+    {backing_store: {data_filename: "rootfs.ext2"}}
   ],
   ram: {
-    image_filename: "linux.bin",
     length: 0x8000000,
+    backing_store: {data_filename: "linux.bin"}
   },
 }
 const runtime_config = {}
 
 // Create a new machine
 let machine_out = [null]
-if (cm_create_new(JSON.stringify(config), JSON.stringify(runtime_config), machine_out) != CM_ERROR_OK) {
+if (cm_create_new(JSON.stringify(config), JSON.stringify(runtime_config), null, machine_out) != CM_ERROR_OK) {
   throw new Error(`failed to create machine: ${cm_get_last_error_message()}`)
 }
 let machine = machine_out[0]
@@ -140,7 +140,7 @@ const CM_REG_MCYCLE = 69
 const cm_machine = koffi.opaque('cm_machine')
 const cm_break_reason = koffi.alias('cm_break_reason', 'int32_t')
 const cm_get_last_error_message = cartesi.func('const char *cm_get_last_error_message()')
-const cm_create_new = cartesi.func('int32_t cm_create_new(const char *config, const char *runtime_config, _Out_ cm_machine **new_machine)')
+const cm_create_new = cartesi.func('int32_t cm_create_new(const char *config, const char *runtime_config, const char *dir, _Out_ cm_machine **new_machine)')
 const cm_delete = cartesi.func('void cm_delete(cm_machine *m)')
 const cm_run = cartesi.func('int32_t cm_run(cm_machine *m, uint64_t mcycle_end, _Out_ cm_break_reason *break_reason)')
 const cm_read_reg = cartesi.func('int32_t cm_read_reg(const cm_machine *m, int32_t reg, _Out_ uint64_t *val)')
@@ -153,18 +153,18 @@ const config = {
     entrypoint: `echo '{"domain":16,"id":"'$(echo -n Hello from inside! | hex --encode)'"}' | rollup gio | grep -Eo '0x[0-9a-f]+' | tr -d '\n' | hex --decode; echo`,
   },
   flash_drive: [
-    {image_filename: "rootfs.ext2"},
+    {backing_store: {data_filename: "rootfs.ext2"}}
   ],
   ram: {
-    image_filename: "linux.bin",
     length: 0x8000000,
+    backing_store: {data_filename: "linux.bin"}
   },
 }
 const runtime_config = {}
 
 // Create a new machine
 let machine_out = [null]
-if (cm_create_new(JSON.stringify(config), JSON.stringify(runtime_config), machine_out) != CM_ERROR_OK) {
+if (cm_create_new(JSON.stringify(config), JSON.stringify(runtime_config), null, machine_out) != CM_ERROR_OK) {
   throw new Error(`failed to create machine: ${cm_get_last_error_message()}`)
 }
 let machine = machine_out[0]
